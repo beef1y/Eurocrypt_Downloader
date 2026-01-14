@@ -1,0 +1,30 @@
+{
+    "manifest_version": 3,
+    "name": "Eurocrypt 2025 Paper Downloader",
+    "version": "1.0",
+    "description": "一键下载 Eurocrypt 2025 所有接收论文的 PDF",
+    "permissions": ["storage", "downloads", "activeTab", "notifications", "tabs"],
+    "host_permissions": [
+      "https://eurocrypt.iacr.org/2025/*",
+      "https://eprint.iacr.org/*"
+    ],
+    "background": {
+      "service_worker": "background.js"
+    },
+    "content_scripts": [
+      {
+        "matches": ["https://eurocrypt.iacr.org/2025/acceptedpapers.php"],
+        "js": ["content.js"],
+        "run_at": "document_end"
+      }
+    ],
+    "icons": {
+      "48": "icon.png"
+    },
+    "action": {
+      "default_popup": "popup.html",
+      "default_icon": {
+        "48": "icon.png"
+      }
+    }
+  }
